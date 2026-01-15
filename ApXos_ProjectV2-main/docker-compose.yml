@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: postgres:16.3-alpine
+    container_name: apxos_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: apxos_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d apxos_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - apxos_network
+
+  flyway:
+    image: flyway/flyway:10.8.1
+    container_name: apxos_flyway
+    command: -url=jdbc:postgresql://postgres:5432/apxos_db -user=postgres -password=admin -connectRetries=10 -locations=filesystem:/flyway/sql migrate
+    volumes:
+      - ./infrastructure/database/migrations:/flyway/sql
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - apxos_network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: apxos_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru --tcp-keepalive 60 --timeout 300 --tcp-backlog 511 --databases 16 --save 900 1 --save 300 10 --save 60 10000 --stop-writes-on-bgsave-error yes --rdbcompression yes --rdbchecksum yes --loglevel notice
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - apxos_network
+
+  backend:
+    build:
+      context: ./services/backend
+      dockerfile: Dockerfile
+    image: apxos_backend:latest
+    container_name: apxos_backend
+    ports:
+      - "8080:8080"  # Backend API
+      - "7000:7000"  # FRP control port
+      - "7001:7001"  # FRP HTTP port
+    environment:
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - apxos_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  apxos_network:
+    driver: bridge

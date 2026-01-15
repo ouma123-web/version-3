@@ -1,0 +1,406 @@
+@import '@fontsource/inter/index.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties for Design System */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 0 0% 100% !important; /* Force white background */
+  --ring: 222.2 84% 4.9%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 0 0% 4%; /* #0a0a0a equivalent */
+  --foreground: 0 0% 98%;
+  --card: 0 0% 8%;
+  --card-foreground: 0 0% 98%;
+  --sidebar: 0 0% 6%;
+  --popover: 0 0% 4%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 0 0% 8%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 0 0% 65%;
+  --accent: 0 0% 20%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 20%;
+  --input: 0 0% 100% !important; /* Force white background even in dark mode */
+  --ring: 0 0% 83.9%;
+}
+
+/* Ensure exact #0a0a0a background for dark theme */
+.dark body,
+.dark .bg-background {
+  background-color: #0a0a0a !important;
+}
+
+/* FORCE WHITE BACKGROUND FOR ALL INPUT FIELDS */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input[type="time"],
+textarea,
+select {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #d1d5db !important;
+}
+
+/* Dark mode input overrides - keep white background */
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark input[type="number"],
+.dark input[type="tel"],
+.dark input[type="url"],
+.dark input[type="search"],
+.dark input[type="date"],
+.dark input[type="datetime-local"],
+.dark input[type="month"],
+.dark input[type="week"],
+.dark input[type="time"],
+.dark textarea,
+.dark select {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #d1d5db !important;
+}
+
+/* Focus states */
+input:focus,
+textarea:focus,
+select:focus {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Autofill overrides - keep white background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Dark mode autofill override */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  margin: 0;
+  padding: 0;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+html {
+  background-color: hsl(var(--background));
+  scroll-behavior: smooth;
+}
+
+.App {
+  text-align: center;
+}
+
+/* Smooth scrolling containers */
+.smooth-scroll-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  /* Ensure smooth scrolling works on all browsers */
+  scroll-padding-top: 0;
+  scroll-padding-bottom: 0;
+  /* Performance optimizations for smooth scrolling */
+  will-change: scroll-position;
+  transform: translateZ(0);
+}
+
+/* Tippy.js Override - Let HTML content handle styling */
+.tippy-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.tippy-box .tippy-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* NUCLEAR OPTION: Force tooltip styling */
+.tippy-box .tippy-content > div {
+  background: #0a0a0a !important;
+  border: 1px solid #333333 !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+}
+
+/* Force override any white backgrounds */
+.tippy-box,
+.tippy-box *,
+.tippy-box .tippy-content,
+.tippy-box .tippy-content * {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Ensure our content div gets the dark background */
+.tippy-box .tippy-content > div {
+  background: #0a0a0a !important;
+  background-color: #0a0a0a !important;
+  border: 1px solid #333333 !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+}
+
+/* Ensure pulse animation works in tooltips */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Shimmer animation for progress bars */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Tooltip Design System Classes */
+.tooltip-container {
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  color: hsl(var(--popover-foreground));
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.tooltip-header {
+  padding: 20px 24px 16px 24px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.tooltip-title {
+  font-weight: 600;
+  font-size: 11px;
+  color: hsl(var(--popover-foreground));
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.tooltip-content {
+  padding: 16px 24px 20px 24px;
+}
+
+.tooltip-highlight-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+/* Hide the default password reveal button in Edge/Chromium-based browsers */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-webkit-reveal {
+  display: none !important;
+}
+
+/* Also hide the 'clear' (x) button in Internet Explorer/Edge */
+input[type="password"]::-ms-clear {
+  display: none !important;
+}
+
+/* Additional WebKit/Blink password reveal button selectors */
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-strong-password-auto-fill-button {
+  display: none !important;
+}
+
+/* Firefox password reveal button */
+input[type="password"]::-moz-reveal {
+  display: none !important;
+}
+
+/* Ensure autofill styles work with white background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Additional specific input background rules */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  background-color: #ffffff !important;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 2px #3b82f6 !important;
+}
+
+/* Disable autofill completely with white background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  background-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+  -webkit-transition: background-color 5000s ease-in-out 0s !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Hide autofill buttons */
+input:-webkit-credentials-auto-fill-button,
+input:-webkit-strong-password-auto-fill-button {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  right: 0 !important;
+}
+
+/* Disable autofill dropdown suggestions */
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-strong-password-auto-fill-button {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  right: 0 !important;
+}
+
+/* Additional autofill prevention with white background */
+input[autocomplete="off"],
+input[autocomplete="new-password"],
+input[autocomplete="username"],
+input[autocomplete="email"] {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* EXTRA OVERRIDES FOR SPECIFIC CASES */
+
+/* Force white background for any input-like elements */
+[class*="input"]:not([type="checkbox"]):not([type="radio"]),
+[class*="Input"]:not([type="checkbox"]):not([type="radio"]) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* For ShadCN components or similar */
+.bg-input {
+  background-color: #ffffff !important;
+}
+
+/* For any form wrapper */
+form *:not([type="checkbox"]):not([type="radio"]):is(input, textarea, select) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Ensure placeholder text is visible on white background */
+::placeholder {
+  color: #6b7280 !important; /* gray-500 */
+  opacity: 1 !important;
+}
+
+.dark ::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Override any Tailwind classes that might affect inputs */
+.bg-background,
+.bg-card,
+.bg-popover {
+  background-color: hsl(var(--background)) !important;
+}
+
+/* But specifically exclude inputs from these backgrounds */
+input.bg-background,
+input.bg-card,
+input.bg-popover {
+  background-color: #ffffff !important;
+}

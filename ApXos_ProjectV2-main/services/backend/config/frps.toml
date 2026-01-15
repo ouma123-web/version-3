@@ -1,0 +1,17 @@
+# FRP Server Configuration
+# This file configures the FRP server (frps) that runs inside the backend Docker container
+# Following the official FRP README: https://github.com/fatedier/frp
+
+# Control port - desktop agents (frpc) connect here
+bindPort = 7000
+
+# HTTP port - consumers access Jupyter Notebooks through this port
+# This is the port where HTTP requests will be received and forwarded to frpc clients
+vhostHTTPPort = 7001
+
+# Subdomain configuration (optional)
+# Desktop agents will use subdomains like: {rental_id}.jupyter.apxos.com.tn
+# IMPORTANT: For production, update this with your actual domain and configure DNS wildcard record (*.jupyter.apxos.com.tn)
+# For local testing, clients will use customDomains with localhost instead
+# Leave empty to disable subdomain routing (clients must use customDomains)
+# subdomainHost = "jupyter.apxos.com.tn"

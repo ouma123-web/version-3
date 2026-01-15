@@ -1,0 +1,36 @@
+{
+  "db_clients": [
+    {
+      "name": "default",
+      "rdbms": "postgresql",
+      "host": "postgres",
+      "port": 5432,
+      "dbname": "apxos_db",
+      "user": "postgres",
+      "passwd": "admin",
+      "is_fast": false,
+      "connection_number": 1
+    }
+  ],
+  "listeners": [
+    {
+      "address": "0.0.0.0",
+      "port": 8080,
+      "https": false
+    }
+  ],
+  "threads_num": 4,
+  "enable_session": false,
+  "session_timeout": 0,
+  "document_root": "./",
+  "upload_path": "./uploads/",
+  "client_max_body_size": 1073741824,
+  "client_max_memory_body_size": 1073741824,
+  "log_level": "info",
+  "log_path": "./logs/",
+  "jwt": {
+    "secret_key": "apxos_super_secret_jwt_key_2024",
+    "issuer": "apxos",
+    "expiration_hours": 24
+  }
+}
